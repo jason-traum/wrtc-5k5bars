@@ -276,6 +276,8 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .orgacts{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .grid2>*,.row2>*{min-width:0}
+/* Nov 10: at 320 px the Undo label ran into the Directions button and pushed the page sideways; in a two-up row it wraps */
+.row2>.btn{white-space:normal;text-align:center;line-height:1.2;padding-top:6px;padding-bottom:6px}
 .grid2.end{align-items:end}
 .grid2.mid{align-items:center}
 .btn.spread{justify-content:space-between}
