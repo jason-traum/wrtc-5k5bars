@@ -72,6 +72,7 @@ button,a,[role="button"]{touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer}
 input,select,textarea{font:inherit;font-size:max(17px,1rem);color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.top>:focus-visible{outline-color:var(--on-navy)}  /* red on the navy band is 2.6:1 */
 h1,h2,h3{text-wrap:balance;margin:0}
 p{margin:0;text-wrap:pretty;overflow-wrap:break-word}
 .num{font-variant-numeric:tabular-nums}
@@ -91,7 +92,7 @@ p{margin:0;text-wrap:pretty;overflow-wrap:break-word}
 .top .mark,.top .prev-btn{flex:none}
 .bibchip span:first-child{font-family:var(--f-display);font-weight:900;font-size:20px;color:var(--bib-red);line-height:1}
 .bibchip span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.prev-btn{border:1.5px solid var(--on-navy-2);background:transparent;color:var(--on-navy);border-radius:var(--r-pill);min-height:36px;padding:0 12px;font-size:14px;font-weight:600}
+.prev-btn{border:1.5px solid var(--on-navy-2);background:transparent;color:var(--on-navy);border-radius:var(--r-pill);min-height:44px;padding:0 12px;font-size:14px;font-weight:600}
 .page{padding:16px;display:flex;flex-direction:column;gap:16px;max-width:560px;width:100%;margin:0 auto}
 .page.mappage{padding-bottom:0}
 .stack{display:flex;flex-direction:column;gap:12px}
@@ -103,11 +104,11 @@ p{margin:0;text-wrap:pretty;overflow-wrap:break-word}
 .node{flex:0 0 auto;width:36px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink-2);color:var(--ink-2);background:var(--canvas)}
 .node svg{width:22px;height:22px;display:block}
 .node.done{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
-.node.now{border:3px solid var(--action);color:var(--action);background:var(--surface);transform:scale(1.14)}
+.node.now{border:3px solid var(--action-text);color:var(--action-text);background:var(--surface);transform:scale(1.14)}
 .node.here{background:var(--bar);border-color:var(--bar);color:#1A1204;transform:scale(1.14)}
 .seg{flex:1 1 auto;height:3px;background:var(--line);min-width:8px}
 .seg.done{background:var(--ink)}
-.seg.run{background:var(--action)}
+.seg.run{background:var(--action-text)}
 @media (prefers-reduced-motion:no-preference){.node{transition:background-color 120ms var(--ease-out),transform 120ms var(--ease-out)}}
 .strip-cap{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2);margin-top:6px}
 .stripbtn{display:block;width:100%;background:none;border:0;padding:6px 0 4px;margin:-6px 0 -4px;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}
@@ -137,7 +138,6 @@ p{margin:0;text-wrap:pretty;overflow-wrap:break-word}
 .big.saved{background:var(--ok);color:#FFFFFF}
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}.big:active{transform:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--ink-2);background:transparent;color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;transition:transform 120ms var(--ease-out)}
 .btn:active{transform:scale(.97)}
 .btn.full{width:100%}
@@ -276,6 +276,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .orgacts{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .grid2>*,.row2>*{min-width:0}
+.row2>.btn:only-child{grid-column:1/-1}
 /* Nov 10: at 320 px the Undo label ran into the Directions button and pushed the page sideways; in a two-up row it wraps */
 .row2>.btn{white-space:normal;text-align:center;line-height:1.2;padding-top:6px;padding-bottom:6px}
 .grid2.end{align-items:end}
@@ -293,7 +294,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 /* MapLibre GL 5.7 core styles the app uses (positioning, popups, attribution), inlined */
 .maplibregl-map{font:12px/20px Helvetica Neue,Arial,Helvetica,sans-serif;overflow:hidden;position:relative;-webkit-tap-highlight-color:rgb(0,0,0,0)}.maplibregl-canvas{left:0;position:absolute;top:0}.maplibregl-canvas-container.maplibregl-interactive.maplibregl-track-pointer{cursor:pointer}.maplibregl-canvas-container.maplibregl-touch-zoom-rotate,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate .maplibregl-canvas{touch-action:pan-x pan-y}.maplibregl-canvas-container.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:pinch-zoom}.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:none}.maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures,.maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures .maplibregl-canvas{touch-action:pan-x pan-y}.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-top-left,.maplibregl-ctrl-top-right{pointer-events:none;position:absolute;z-index:2}.maplibregl-ctrl-top-left{left:0;top:0}.maplibregl-ctrl-top-right{right:0;top:0}.maplibregl-ctrl-bottom-left{bottom:0;left:0}.maplibregl-ctrl-bottom-right{bottom:0;right:0}.maplibregl-ctrl{clear:both;pointer-events:auto;transform:translate(0)}.maplibregl-ctrl-top-left .maplibregl-ctrl{float:left;margin:10px 0 0 10px}.maplibregl-ctrl-top-right .maplibregl-ctrl{float:right;margin:10px 10px 0 0}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{float:left;margin:0 0 10px 10px}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{float:right;margin:0 10px 10px 0}.maplibregl-ctrl button::-moz-focus-inner{border:0;padding:0}.maplibregl-ctrl button:disabled{cursor:not-allowed}.maplibregl-ctrl button:not(:disabled):active{background-color:rgba(0,0,0,.05)}.maplibregl-ctrl.maplibregl-ctrl-attrib{background-color:hsla(0,0%,100%,.5);margin:0;padding:0 5px}.maplibregl-ctrl-attrib a{color:rgba(0,0,0,.75);text-decoration:none}.maplibregl-ctrl-attrib a:hover{color:inherit;text-decoration:underline}.maplibregl-popup{display:flex;left:0;pointer-events:none;position:absolute;top:0;will-change:transform}.maplibregl-popup-anchor-top,.maplibregl-popup-anchor-top-left,.maplibregl-popup-anchor-top-right{flex-direction:column}.maplibregl-popup-anchor-bottom,.maplibregl-popup-anchor-bottom-left,.maplibregl-popup-anchor-bottom-right{flex-direction:column-reverse}.maplibregl-popup-anchor-left{flex-direction:row}.maplibregl-popup-anchor-right{flex-direction:row-reverse}.maplibregl-popup-tip{border:10px solid transparent;height:0;width:0;z-index:1}.maplibregl-popup-anchor-top .maplibregl-popup-tip{align-self:center;border-bottom-color:var(--surface);border-top:none}.maplibregl-popup-anchor-top-left .maplibregl-popup-tip{align-self:flex-start;border-bottom-color:var(--surface);border-left:none;border-top:none}.maplibregl-popup-anchor-top-right .maplibregl-popup-tip{align-self:flex-end;border-bottom-color:var(--surface);border-right:none;border-top:none}.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{align-self:center;border-bottom:none;border-top-color:var(--surface)}.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip{align-self:flex-start;border-bottom:none;border-left:none;border-top-color:var(--surface)}.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip{align-self:flex-end;border-bottom:none;border-right:none;border-top-color:var(--surface)}.maplibregl-popup-anchor-left .maplibregl-popup-tip{align-self:center;border-left:none;border-right-color:var(--surface)}.maplibregl-popup-anchor-right .maplibregl-popup-tip{align-self:center;border-left-color:var(--surface);border-right:none}.maplibregl-popup-close-button{background-color:transparent;border:0;border-radius:0 3px 0 0;cursor:pointer;position:absolute;right:0;top:0}.maplibregl-popup-close-button:hover{background-color:rgba(0,0,0,.05)}.maplibregl-popup-content{background:var(--surface);border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.1);padding:15px 10px;pointer-events:auto;position:relative}.maplibregl-popup-anchor-top-left .maplibregl-popup-content{border-top-left-radius:0}.maplibregl-popup-anchor-top-right .maplibregl-popup-content{border-top-right-radius:0}.maplibregl-popup-anchor-bottom-left .maplibregl-popup-content{border-bottom-left-radius:0}.maplibregl-popup-anchor-bottom-right .maplibregl-popup-content{border-bottom-right-radius:0}.maplibregl-popup-track-pointer{display:none}.maplibregl-popup-track-pointer *{pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.maplibregl-map:hover .maplibregl-popup-track-pointer{display:flex}.maplibregl-map:active .maplibregl-popup-track-pointer{display:none}.maplibregl-marker{left:0;position:absolute;top:0;transition:opacity .2s;will-change:transform}.maplibregl-user-location-dot,.maplibregl-user-location-dot:before{background-color:#1da1f2;border-radius:50%;height:15px;width:15px}.maplibregl-user-location-dot:before{animation:maplibregl-user-location-dot-pulse 2s infinite;content:"";position:absolute}.maplibregl-user-location-dot:after{border:2px solid var(--surface);border-radius:50%;box-shadow:0 0 3px rgba(0,0,0,.35);box-sizing:border-box;content:"";height:19px;left:-2px;position:absolute;top:-2px;width:19px}.maplibregl-user-location-dot-stale{background-color:#aaa}.maplibregl-user-location-dot-stale:after{display:none}.maplibregl-user-location-accuracy-circle{background-color:#1da1f233;border-radius:100%;height:1px;width:1px}
 /* street map */
-.rmap{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:var(--surface-2)}
+.rmap{position:relative;isolation:isolate;width:100%;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:var(--surface-2)}
 .rmap.inline{aspect-ratio:1.1}
 .rmap .lf{position:absolute;inset:0}
 .rmap-tools{position:absolute;top:10px;left:10px;right:10px;z-index:500;display:flex;gap:8px;justify-content:space-between;pointer-events:none}
@@ -302,29 +303,32 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .rmap-note{position:absolute;left:10px;right:10px;bottom:34px;z-index:500;background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
 .rmap .maplibregl-map{font-family:var(--f-body)}
 .rmap .maplibregl-popup-content{background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.35;box-shadow:0 3px 14px rgba(0,0,0,.3)}
-.rmap .maplibregl-popup-close-button{width:36px;height:36px;font-size:24px;color:var(--ink-2);border-radius:0 14px 0 10px}
+.rmap .maplibregl-popup-close-button{width:44px;height:44px;font-size:24px;color:var(--ink-2);border-radius:0 14px 0 10px}
 .rmap .maplibregl-ctrl-attrib{font-size:11px;line-height:16px;background:color-mix(in srgb,var(--surface) 75%,transparent);color:var(--ink-2)}
 .rmap .maplibregl-ctrl-attrib a{color:var(--ink-2)}
+.rmap .maplibregl-ctrl-attrib-button{display:none}  /* its icon isn't in the inlined styles, so it showed as a stray triangle */
 .rmap .maplibregl-cooperative-gesture-screen{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;font:700 16px var(--f-body);color:#FFFFFF;background:rgba(14,22,40,.55);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out)}
 .rmap .maplibregl-cooperative-gesture-screen.maplibregl-show{opacity:1}
 .rmap .maplibregl-desktop-message{display:none}
 .rmap-zoom{position:absolute;right:10px;bottom:28px;z-index:500;display:flex;flex-direction:column;gap:6px}
 .rmap-zoom .mapbtn{width:44px;padding:0;justify-content:center;font-size:22px}
+.rmap:has(.maplibregl-popup) .rmap-zoom{display:none}  /* a bar's card is open: its links need the corner */
 .medot{display:block;width:18px;height:18px;border-radius:50%;background:#2F6FEB;border:3px solid #FFFFFF;box-shadow:0 0 0 6px rgba(47,111,235,.22),0 1px 4px rgba(0,0,0,.35)}
 .pin{cursor:pointer;padding:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--surface);color:var(--ink);border:3px solid var(--ink);font:900 17px/1 var(--f-display);box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .pin svg{width:18px;height:18px}
 .pin.done{background:var(--ink);color:var(--canvas)}
-.pin.now{border-color:var(--action);color:var(--action)}
+.pin.now{border-color:var(--action-text);color:var(--action-text)}
 .pin.here{background:var(--bar);border-color:var(--bar);color:#1A1204}
 .pin.sel{background:var(--action);border-color:var(--action);color:var(--on-action);transform:scale(1.15)}
 .pop{display:flex;flex-direction:column;gap:3px;min-width:200px}
-.pop b{font-family:var(--f-display);font-weight:900;font-size:22px;line-height:1;text-transform:uppercase;padding-right:18px}
+.pop b{font-family:var(--f-display);font-weight:900;font-size:22px;line-height:1;text-transform:uppercase;padding-right:26px}
 .pop .ad{color:var(--ink-2)}
 .pop .wh{font-weight:700;margin-top:2px}
 .pop-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .rmap .pop-links a{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--ink-2);border-radius:12px;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
 .rmap .pop-links a.first{border-color:var(--ink);background:var(--ink);color:var(--canvas)}
-.mapscreen{height:calc(100svh - 150px - env(safe-area-inset-bottom,0px));min-height:360px}
+.mapscreen{height:calc(100svh - 190px - env(safe-area-inset-bottom,0px));min-height:360px}
+@media (max-width:360px){.mapscreen{height:calc(100svh - 212px - env(safe-area-inset-bottom,0px))}}
 .geo-results{display:flex;flex-direction:column;gap:6px}
 .geo-results button{text-align:left;justify-content:flex-start;min-height:48px;height:auto;padding:8px 12px;font-weight:600;white-space:normal;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .geo-results button span{font-weight:400;font-size:14px;color:var(--ink-2)}
@@ -336,6 +340,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .howto li span{color:var(--ink-2);font-size:15px}
 .map{display:block;width:100%;height:auto;aspect-ratio:1.2;border-radius:12px;border:1.5px solid var(--line);touch-action:manipulation;cursor:crosshair}
 .taprow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}.big:active,.btn:active,.mark:active,.stripbtn:active,.medalbtn:active,.mapbtn:active{transform:none}}
 @media (hover:hover) and (pointer:fine){.btn:hover,.opt:hover{border-color:var(--ink)}.big:hover{background:var(--action-press)}}
 </style>
 </head>
@@ -397,7 +402,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
   const clockAP = ms => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ });
   function dur(sec) { sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
   const pace = spm => spm == null ? '–' : dur(spm);
-  const km = k => (k < 1 ? k.toFixed(2) : k.toFixed(1)) + ' km';
+  const km = k => k.toFixed(k < 0.1 ? 2 : 1) + ' km';
   const meters = m => (m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1) + ' km');
   const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   const mins = ms => { const m = Math.round(ms / 60000); return m <= 0 ? 'now' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' hr ' + (m % 60) + ' min'; };
@@ -663,7 +668,6 @@ dialog.sheet::backdrop{background:var(--scrim)}
     },
     async undoTap() {},
     async setGo(ms) { S.event.goMs = ms; if (ms != null) { S.event.startMs = ms; S.stops = demoStops(ms); } emit(); },
-    async saveStop(ord, f) { Object.assign(S.stops[ord], f); emit(); },
     async saveRoute(stops) { S.stops = stops; emit(); },
     async saveEvent(f) { if (f.startMs) S.event.startMs = f.startMs; emit(); },
     async deleteTap(id) { delete S.taps[id]; emit(); },
@@ -671,7 +675,6 @@ dialog.sheet::backdrop{background:var(--scrim)}
     async clearMine() { Object.keys(S.taps).forEach(k => { if (S.taps[k].runnerId === S.me.id) delete S.taps[k]; }); S.lastMine = null; emit(); },
     async unlockRunner(id) {},
     async removeRunner(id) { Object.keys(S.taps).forEach(k => { if (S.taps[k].runnerId === id) delete S.taps[k]; }); delete S.runners[id]; if (S.me && S.me.id === id) S.me = null; emit(); },
-    async adminSignIn() { S.admin = true; emit(); },
   };
 
   /* ---------------- Cloud: Supabase (config.js). Anonymous sign-in for runners, email code for organizers. ---------------- */
@@ -771,14 +774,11 @@ dialog.sheet::backdrop{background:var(--scrim)}
     },
     async undoTap(id) { const { error } = await this.sb.rpc('undo_tap', { p_id: id }); if (error) throw cloudErr(error); },
     async setGo(ms) { const { error } = await this.sb.rpc('set_go', { p_at: ms == null ? null : new Date(ms).toISOString() }); if (error) throw cloudErr(error); await this.reload(); },
-    async saveStop(ord, f) {
-      const row = {}; if (f.name != null) row.name = f.name; if (f.short != null) row.short = f.short; if (f.lat != null) { row.lat = f.lat; row.lng = f.lng; } if (f.radius != null) row.radius_m = f.radius; if (f.leaveBy !== undefined) row.leave_by = f.leaveBy == null ? null : new Date(f.leaveBy).toISOString();
-      const { error } = await this.sb.from('stops').update(row).eq('ord', ord); if (error) throw cloudErr(error); await this.reload();
-    },
     async saveRoute(stops) {
       const rows = stops.map(x => ({ ord: x.ord, name: x.name, short: x.short, addr: x.addr || '', lat: x.lat, lng: x.lng, radius_m: x.radius, km: x.km, leave_by: x.leaveBy ? new Date(x.leaveBy).toISOString() : null }));
+      const was = S.stops;
       S.stops = stops; emit();
-      const { error } = await this.sb.rpc('admin_save_route', { p_stops: rows }); if (error) { await this.reload(); throw cloudErr(error); } await this.reload();
+      const { error } = await this.sb.rpc('admin_save_route', { p_stops: rows }); if (error) { S.stops = was; emit(); this.reload(); throw cloudErr(error); } await this.reload();
     },
     async saveEvent(f) { const { error } = await this.sb.rpc('admin_save_event', { p_start: new Date(f.startMs).toISOString() }); if (error) throw cloudErr(error); },
     async deleteTap(id) { const { error } = await this.sb.rpc('admin_delete_tap', { p_id: id }); if (error) throw cloudErr(error); await this.reload(); },
@@ -1305,16 +1305,16 @@ dialog.sheet::backdrop{background:var(--scrim)}
     for (let k = 0; k <= 48; k++) { const a = k / 48 * 2 * Math.PI; pts.push([lng + dLng * Math.cos(a), lat + dLat * Math.sin(a)]); }
     return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [pts] }, properties: {} };
   }
-  function stopWhen(i) {
+  function stopWhen(i, at) {
     const s = S.stops[i], n = lastOrd();
-    if (i === 0) return S.event.startMs ? 'Start opens ' + clockAP(S.event.startMs) : 'The start';
+    if (i === 0) return S.event.startMs ? 'Start opens ' + at(S.event.startMs) : 'The start';
     if (i === n) return 'The finish. Medals here.';
-    return s.leaveBy ? 'Group leaves by ' + clockAP(s.leaveBy) : '';
+    return s.leaveBy ? 'Group leaves by ' + at(s.leaveBy) : '';
   }
-  function popHtml(i) {
+  function popHtml(i, at) {
     const s = S.stops[i], a = [appleDir(s), 'Apple Maps'], g = [googleDir(s), 'Google Maps'], links = APPLE ? [a, g] : [g, a];
     return '<div class="pop"><b>' + esc(i === 0 ? 'Start · ' + s.name : i + '. ' + s.name) + '</b>' + (s.addr ? '<span class="ad">' + esc(s.addr) + '</span>' : '') +
-      '<span class="wh">' + esc(stopWhen(i)) + '</span><div class="pop-links">' +
+      '<span class="wh">' + esc(stopWhen(i, at)) + '</span><div class="pop-links">' +
       links.map((l, k) => '<a class="' + (k ? '' : 'first') + '" href="' + esc(l[0]) + '" target="_blank" rel="noopener">' + l[1] + '</a>').join('') + '</div></div>';
   }
   const svgStr = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d.map(x => '<path d="' + x + '"/>').join('') + '</svg>';
@@ -1351,7 +1351,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
         el.setAttribute('aria-label', (i === 0 ? 'Start, ' : i === n ? 'Finish, ' : 'Bar ' + i + ', ') + x.name + '. Details and directions.');
         el.innerHTML = i === 0 ? svgStr(SHOE_D) : i === n ? MEDAL_STR : String(i);
         el.addEventListener('click', () => onSelect && onSelect(i));
-        const pop = new ml.Popup({ offset: 22, anchor: 'bottom', maxWidth: '270px', focusAfterOpen: false }).setHTML(popHtml(i));
+        const pop = new ml.Popup({ offset: 22, anchor: 'bottom', maxWidth: '270px', focusAfterOpen: false }).setHTML(popHtml(i, mode === 'runner' ? clock : clockAP));
         pop.on('open', () => map.easeTo({ center: [x.lng, x.lat], offset: [0, 110], duration: 300 }));  // room for the card above the pin
         c.markers.push(new ml.Marker({ element: el }).setLngLat([x.lng, x.lat]).setPopup(pop).addTo(map));
       });
@@ -1454,12 +1454,17 @@ dialog.sheet::backdrop{background:var(--scrim)}
     }
     const n = lastOrd(), st = S.stops[Math.min(sel, n)], si = Math.min(sel, n);
     const structLocked = Object.keys(S.taps).length > 0;
-    async function save(stops, msg) { try { await S.api.saveRoute(withKm(stops)); if (msg) say(msg); } catch (x) { say(x.message || "Couldn't save. Try again."); } }
+    /* every organizer write says so when it fails, and nothing reports success unless the write went through */
+    async function act(write, msg) {
+      try { await write(); if (msg) say(msg); return true; }
+      catch (x) { console.warn('organizer write', x); say(x.code ? x.message : "Couldn't save. Try again."); return false; }  // x.code: the race refused it and said why
+    }
+    const save = (stops, msg) => act(() => S.api.saveRoute(withKm(stops)), msg);
     async function place(ll, extra) {
       const stops = copyStops(); stops[si].lat = +ll.lat.toFixed(5); stops[si].lng = +ll.lng.toFixed(5);
       if (extra && extra.addr) stops[si].addr = extra.addr.slice(0, 60);
       if (extra && extra.name && /^(bar \d+|new bar)$/i.test(stops[si].name)) { stops[si].name = extra.name.slice(0, 40); stops[si].short = extra.name.slice(0, 18); }
-      await save(stops, 'Moved ' + stops[si].short + '.');
+      return save(stops, 'Moved ' + stops[si].short + '.');
     }
     async function search(e) {
       e && e.preventDefault(); if (!q.trim()) return;
@@ -1469,9 +1474,9 @@ dialog.sheet::backdrop{background:var(--scrim)}
     }
     async function setHere() {
       const fix = await locate();
-      if (fix.sim) { say('Preview: your location is simulated, so tap the map instead.'); return; }
-      if (fix.error) { say("Couldn't get your location. Tap the map instead."); return; }
-      await place({ lat: fix.lat, lng: fix.lng }); say(st.short + ' set to where you are (within ' + meters(fix.acc) + ').');
+      if (fix.sim) { say((CFG ? 'Demo' : 'Preview') + ': your location is simulated.'); return; }
+      if (fix.error) { say("Couldn't get your location. Try again, or paste coordinates."); return; }
+      if (await place({ lat: fix.lat, lng: fix.lng })) say(st.short + ' set to where you are (within ' + meters(fix.acc) + ').');
     }
     async function pasteCoord() {
       setCErr('');
@@ -1479,7 +1484,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
       if (!m) { setCErr('Paste coordinates like 39.95016, -75.16204.'); return; }
       const lat = +m[1], lng = +m[2];
       if (Math.abs(lat - 39.95) > 0.2 || Math.abs(lng + 75.16) > 0.3) { setCErr("Those coordinates aren't in Philadelphia."); return; }
-      await place({ lat, lng }); setCoord('');
+      if (await place({ lat, lng })) setCoord('');
     }
     async function addAfter() {
       const stops = copyStops(), a = stops[si], b = stops[si + 1] || a;
@@ -1493,9 +1498,11 @@ dialog.sheet::backdrop{background:var(--scrim)}
     async function setStart(date, time) {
       const ms = fromNY(date, time), delta = ms - S.event.startMs;
       const stops = copyStops(); stops.forEach(x => { if (x.leaveBy) x.leaveBy += delta; });
-      await S.api.saveEvent({ startMs: ms }); await save(stops, 'Start set to ' + clockAP(ms) + '. Leave-by times moved with it.');
+      if (!await act(() => S.api.saveEvent({ startMs: ms }))) return;
+      try { await S.api.saveRoute(withKm(stops)); say('Start set to ' + clockAP(ms) + '. Leave-by times moved with it.'); }
+      catch (x) { console.warn('organizer write', x); say('Start set to ' + clockAP(ms) + ". The leave-by times didn't move. Set each one below."); }
     }
-    async function doGo() { await S.api.setGo(now()); setGoUndo(true); say('GO. The start is open.'); setTimeout(() => setGoUndo(false), 60000); }
+    async function doGo() { if (!await act(() => S.api.setGo(now()), 'GO. The start is open.')) return; setGoUndo(true); setTimeout(() => setGoUndo(false), 60000); }
     const runners = Object.values(S.runners).sort((a, b) => a.bib - b.bib);
     // Arrival estimates for planning: runners at 8:00/mi, walkers at 20:00/mi, leaving at the previous leave-by time.
     function window_(i) {
@@ -1532,7 +1539,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
         ${S.event.goMs == null
           ? html`<p><b>Not started.</b> Scheduled for ${clockAP(S.event.startMs)}.</p><button class="big" onClick=${doGo}><span class="l1">GO</span><span class="l2">Opens the start. Everyone starts their own clock</span></button>`
           : html`<p><b>Start opened at ${clockAP(S.event.goMs)}.</b> Runners start their own clock with the Start button, whenever they set off.</p>
-            ${goUndo ? html`<button class="btn red full" onClick=${async () => { await S.api.setGo(null); setGoUndo(false); say('GO undone.'); }}>Undo GO</button>` : null}`}
+            ${goUndo ? html`<button class="btn red full" onClick=${async () => { if (await act(() => S.api.setGo(null), 'GO undone.')) setGoUndo(false); }}>Undo GO</button>` : null}`}
       </div>
 
       <div class="card stack">
@@ -1568,7 +1575,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
           const short = wv && wv.walkBar != null && wv.walkBar < 15;
           return html`<div class="orgstop">
             <div class="grid2 end">
-              <p><b>${i}. ${x.short}</b><br /><span class="tiny num">${wv ? 'arrive ' + clock(wv.run) + '–' + clock(wv.walk) : ''}</span></p>
+              <p><b>${i}. ${x.short}</b><br /><span class="tiny num">${wv ? 'arrive ' + clock(wv.run) + '–' + clockAP(wv.walk) : ''}</span></p>
               ${i < n ? html`<div class="field"><label class="tiny" for=${'lv' + i}>Leave by</label><input id=${'lv' + i} class="small-in num" type="time" step="300" value=${x.leaveBy ? nyTime(x.leaveBy) : ''} onChange=${e => setLeave(i, e.target.value)} /></div>` : html`<p class="tiny">Finish · medals</p>`}
             </div>
             ${i < n && wv && wv.walkBar != null ? html`<p class=${'tiny num' + (short ? ' err' : '')}>${short ? 'Short: ' : ''}walkers get ${Math.round(wv.walkBar)} min at the bar, runners ${Math.round(wv.runBar)} min</p>` : null}
@@ -1610,9 +1617,9 @@ dialog.sheet::backdrop{background:var(--scrim)}
           const ts = Object.values(S.taps).filter(t => t.runnerId === r.id).sort((a, b) => a.at - b.at);
           return html`<div class="orgstop">
             <button class="btn full spread" aria-expanded=${open === r.id ? 'true' : 'false'} onClick=${() => setOpen(open === r.id ? null : r.id)}><span class="num">${r.bib} · ${r.name}${r.sample ? ' (sample)' : ''}${r.hidden ? ' (hidden)' : ''}</span><span class="tiny">${ts.length} taps ›</span></button>
-            ${open === r.id ? html`<div>${ts.map(t => html`<div class="taprow num"><span>${t.kind === 'arrive' ? 'At' : 'Left'} ${S.stops[t.stop] ? S.stops[t.stop].short : 'stop ' + t.stop} · ${clock(t.at)}${t.kind === 'arrive' && !t.verified ? ' · not GPS' : ''}</span><button class="btn small red" onClick=${() => S.api.deleteTap(t.id).then(() => say('Tap removed.'))}>Remove tap</button></div>`)}
-              <div class="orgacts"><button class="btn small full" onClick=${() => S.api.unlockRunner(r.id).then(() => say('Bib ' + r.bib + ' can move to a new phone. Taps kept.'))}>Let bib ${r.bib} move to a new phone</button>
-              <button class="btn small red full" onClick=${() => S.api.removeRunner(r.id).then(() => say('Bib ' + r.bib + ' released.'))}>Release bib ${r.bib} and delete its taps</button></div></div>` : null}
+            ${open === r.id ? html`<div>${ts.map(t => html`<div class="taprow num"><span>${t.kind === 'arrive' ? 'At' : 'Left'} ${S.stops[t.stop] ? S.stops[t.stop].short : 'stop ' + t.stop} · ${clockAP(t.at)}${t.kind === 'arrive' && !t.verified ? ' · not GPS' : ''}</span><button class="btn small red" onClick=${() => act(() => S.api.deleteTap(t.id), 'Tap removed.')}>Remove tap</button></div>`)}
+              <div class="orgacts"><button class="btn small full" onClick=${() => act(() => S.api.unlockRunner(r.id), 'Bib ' + r.bib + ' can move to a new phone. Taps kept.')}>Let bib ${r.bib} move to a new phone</button>
+              <button class="btn small red full" onClick=${() => act(() => S.api.removeRunner(r.id), 'Bib ' + r.bib + ' released.')}>Release bib ${r.bib} and delete its taps</button></div></div>` : null}
           </div>`;
         })}
       </div>
@@ -1630,7 +1637,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
     async function go() {
       if (!arm) { setArm(true); return; }
       setArm(false);
-      try { await S.api.clearTaps(); say('Check-ins cleared. Bibs kept.'); } catch (e) { say("Couldn't clear. Check your signal and try again."); }
+      try { await S.api.clearTaps(); say('Check-ins cleared. Bibs kept.'); } catch (e) { console.warn('organizer write', e); say(e.code ? e.message : "Couldn't clear. Check your signal and try again."); }
     }
     return html`<div class="card stack"><h2 class="h3">After a practice run</h2>
       <p class="tiny">Clears every check-in and the GO so race day starts clean. Runners keep their bibs.</p>
@@ -1655,7 +1662,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
     return html`<button class="prev-btn" onClick=${() => setOpenS(true)}>${CFG ? 'Demo' : 'Preview'}</button>
       <dialog class="sheet" ref=${ref} onClose=${() => setOpenS(false)} aria-labelledby="pvh">
         <div class="sheet-in">
-          <div class="sheet-h"><h2 id="pvh" class="h3">Preview</h2><button class="btn small" onClick=${() => setOpenS(false)}>Done</button></div>
+          <div class="sheet-h"><h2 id="pvh" class="h3">${CFG ? 'Demo' : 'Preview'}</h2><button class="btn small" onClick=${() => setOpenS(false)}>Done</button></div>
           <p class="sub2">Runners marked Sample and your location are simulated here, and nothing is saved. On race day the app uses real GPS and real runners.</p>
           <p class="tiny b">Jump to</p>
           <div class="opts">${opt(S.demo.scene, 'join', 'Join screen', () => scene('join'))}${opt(S.demo.scene, 'pre', 'Before the start', () => scene('pre'))}${opt(S.demo.scene, 'ready', 'Start is open', () => scene('ready'))}${opt(S.demo.scene, 'live', 'Running to a bar', () => scene('live'))}${opt(S.demo.scene, 'atbar', 'At a bar', () => scene('atbar'))}${opt(S.demo.scene, 'finished', 'Finished', () => scene('finished'))}</div>

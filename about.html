@@ -5,7 +5,7 @@
 <title>About · 5 Bar 5K</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E9EDF3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A1120" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0E1628" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
@@ -14,144 +14,63 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;600;700&display=swap">
 <style>
 :root{
-  --bg:#E9EDF3; --surface:#FFFFFF; --ink:#0F1A2E; --ink-2:#4A5570; --line:#D3DAE5;
-  --red:#C41E2A; --red-text:#C41E2A; --red-soft:#FBE3E4; --amber:#EFA02A; --amber-soft:#FDEFD6; --amber-ink:#6B4308;
-  --walk:#6F80A6; --walk-soft:#E3E8F2; --navy:#14244A; --on-navy:#FFFFFF; --on-navy-2:#B9C4DD; --on-red:#FFFFFF;
-  --bib-red:#C41E2A; /* the printed bib stays white in both themes */
+  /* the same values as index.html and DESIGN.md */
+  --canvas:#E9EDF3; --surface:#FFFFFF; --ink:#0F1A2E; --ink-2:#45506A; --action:#C41E2A; --on-action:#FFFFFF; --focus:#C41E2A;
+  --bib:#FFFFFF; --bib-ink:#0F1A2E; --bib-ink-2:#45506A; --bib-line:#C9D1DE; --bib-band:#14244A; --bib-red:#C41E2A; --on-navy:#FFFFFF; --on-navy-2:#B9C4DD; --medal:#F0A53A;
   --f-display:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;
   --f-body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0A1120; --surface:#131C31; --ink:#EDF1F8; --ink-2:#A6B1C7; --line:#25304A;
-    --red:#C81E2A; --red-text:#FF6B74; --red-soft:#3A1519; --amber:#F4AE45; --amber-soft:#35290F; --amber-ink:#FFD99A;
-    --walk:#8C9DC3; --walk-soft:#1C2742; --navy:#1B2D5A; --on-navy:#FFFFFF; --on-navy-2:#AFBCDB;
-    color-scheme:dark;
-  }
+  :root:not([data-theme="light"]){--canvas:#0E1628; --surface:#172238; --ink:#E6ECF5; --ink-2:#A9B5CB; --action:#C81E2A; --focus:#FF6B74; color-scheme:dark}
 }
-:root[data-theme="dark"]{
-  --bg:#0A1120; --surface:#131C31; --ink:#EDF1F8; --ink-2:#A6B1C7; --line:#25304A;
-  --red:#C81E2A; --red-text:#FF6B74; --red-soft:#3A1519; --amber:#F4AE45; --amber-soft:#35290F; --amber-ink:#FFD99A;
-  --walk:#8C9DC3; --walk-soft:#1C2742; --navy:#1B2D5A; --on-navy:#FFFFFF; --on-navy-2:#AFBCDB;
-  color-scheme:dark;
-}
+:root[data-theme="dark"]{--canvas:#0E1628; --surface:#172238; --ink:#E6ECF5; --ink-2:#A9B5CB; --action:#C81E2A; --focus:#FF6B74; color-scheme:dark}
 *{box-sizing:border-box}
-html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;margin:0;padding-inline:16px;padding-block:24px 56px;-webkit-text-size-adjust:100%}
+html{background:var(--canvas)}
+body{background:var(--canvas);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;margin:0;padding-inline:16px;padding-block:24px 56px;-webkit-text-size-adjust:100%}
 .wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
 h2{font-family:var(--f-display);font-weight:900;font-size:32px;line-height:1;margin:0;text-transform:uppercase;border-top:3px solid var(--ink);padding-top:12px}
-h3{font-family:var(--f-display);font-weight:900;font-size:24px;line-height:1;margin:0 0 6px;text-transform:uppercase}
 p{margin:0}
 section{display:flex;flex-direction:column;gap:14px}
-.num{font-variant-numeric:tabular-nums}
 .note{color:var(--ink-2)}
+.note a{color:var(--ink);overflow-wrap:anywhere}
+a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a{touch-action:manipulation}
 
 /* The bib */
-.bib{position:relative;background:#FFFFFF;color:#0F1A2E;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(15,26,46,.06),0 12px 32px -18px rgba(15,26,46,.45);transform:rotate(-1.2deg);margin:8px 6px 0}
-.bib::before,.bib::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.25);top:12px}
+.bib{position:relative;background:var(--bib);color:var(--bib-ink);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(15,26,46,.06),0 12px 32px -18px rgba(15,26,46,.45);transform:rotate(-1.2deg);margin:8px 6px 0}
+.bib::before,.bib::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--canvas);box-shadow:inset 0 1px 2px rgba(0,0,0,.25);top:12px}
 .bib::before{left:12px}.bib::after{right:12px}
-.bib-top{background:#14244A;color:#fff;padding:14px 36px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.bib-top{background:var(--bib-band);color:var(--on-navy);padding:14px 36px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
 .bib-top b{font-family:var(--f-display);font-weight:900;font-size:20px;letter-spacing:.06em}
-.bib-top span{font-size:14px;font-weight:600;color:#B9C4DD}
+.bib-top span{font-size:14px;font-weight:600;color:var(--on-navy-2)}
 .bib-top i{font-style:normal;white-space:nowrap}
 .bib-mid{padding:10px 20px 6px;text-align:center}
 .bib-num{font-family:var(--f-display);font-weight:900;color:var(--bib-red);font-size:clamp(96px,30vw,176px);line-height:.9;letter-spacing:-.01em;margin:6px 0 0}
 .bib-sub{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,6.4vw,34px);letter-spacing:.08em;text-transform:uppercase;margin:4px 0 2px}
-.bib-name{font-size:14px;color:#6B7590;border-top:1.5px dashed #C9D0DC;margin:12px auto 0;padding-top:10px;max-width:260px}
-.bib-strip{background:#0F1A2E;color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:10px 16px 12px;margin-top:14px;position:relative}
+.bib-name{font-size:14px;color:var(--bib-ink-2);border-top:1.5px dashed var(--bib-line);margin:12px auto 0;padding-top:10px;max-width:260px}
+.bib-strip{background:var(--bib-ink);color:var(--on-navy);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:10px 16px 12px;margin-top:14px;position:relative}
 .bib-strip span{font-family:var(--f-display);font-weight:900;font-size:16px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-.bib-strip span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:#EFA02A;vertical-align:middle;margin:0 12px 2px -8px}
-.bib-foot::before,.bib-foot::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bg);bottom:12px;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.bib-strip span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--medal);vertical-align:middle;margin:0 12px 2px -8px}
+.bib-foot::before,.bib-foot::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--canvas);bottom:12px;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 .bib-foot::before{left:12px}.bib-foot::after{right:12px}
 .lede{font-size:18px;margin-top:22px}
 
 /* Links under the bib */
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--ink-2);color:var(--ink);background:var(--surface);font-weight:600;font-size:15px;text-decoration:none}
-.links a.home{background:var(--red);border-color:var(--red);color:var(--on-red)}
-.links a:focus-visible,.applink:focus-visible{outline:3px solid var(--red-text);outline-offset:2px}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--ink-2);color:var(--ink);background:var(--surface);font-weight:600;font-size:15px;text-decoration:none}
+.links a.home{background:var(--action);border-color:var(--action);color:var(--on-action)}
 
 /* The app */
-.app{background:var(--surface);border-radius:12px;padding:18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
-.qr{background:#FFFFFF;padding:10px;border-radius:10px;width:164px;height:164px;display:grid;place-items:center}
+.app{background:var(--surface);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.qr{background:var(--bib);padding:10px;border-radius:10px;width:164px;height:164px;display:grid;place-items:center}
 .qr img,.qr canvas{display:block;width:144px!important;height:144px!important}
 .app-txt{display:flex;flex-direction:column;gap:12px;min-width:0}
 .steps{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:15px}
-.applink{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--red);color:var(--on-red);font-weight:700;font-size:15px;text-decoration:none}
+.applink{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--action);color:var(--on-action);font-weight:700;font-size:15px;text-decoration:none}
 .applink-url{font-size:14px;color:var(--ink-2);user-select:all;overflow-wrap:anywhere}
 @media (max-width:480px){.app{grid-template-columns:1fr}.qr{justify-self:center}}
 
-/* Route strip */
-.route{background:var(--surface);border-radius:12px;padding:22px 16px 18px;overflow-x:auto}
-.route-row{display:flex;align-items:center;min-width:640px;padding:0 52px}
-.stop{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:0;position:relative}
-.dot{width:24px;height:24px;border-radius:50%;background:var(--surface);border:3px solid var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700;position:relative;z-index:1}
-.stop.bar .dot{background:var(--amber);border-color:var(--amber);color:#3A2403}
-.stop.start .dot{background:var(--ink);color:var(--surface)}
-.stop.finish .dot{background:var(--red);border-color:var(--red);color:var(--on-red)}
-.stop-l{position:absolute;top:32px;font-size:14px;font-weight:600;text-align:center;width:100px;line-height:1.2}
-.stop-l small{display:block;font-weight:400;color:var(--ink-2);font-size:14px}
-.leg{flex:var(--km) 1 0;height:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 13px);position:relative}
-.leg span{position:absolute;left:50%;top:-26px;transform:translateX(-50%);font-size:14px;font-weight:700;white-space:nowrap}
-.route-pad{height:64px}
-/* On a phone the strip stacks: stops top to bottom, each leg a dashed line as long as its distance */
-@media (max-width:480px){
-  .route{overflow:visible;padding:16px}
-  .route-row{flex-direction:column;align-items:stretch;min-width:0;padding:0}
-  .stop{flex-direction:row;align-items:center;gap:12px;width:auto}
-  .stop-l{position:static;width:auto;text-align:left}
-  .leg{flex:none;width:4px;height:calc(var(--km) * 40px);margin:4px 0 4px 10px;background:repeating-linear-gradient(180deg,var(--ink) 0 8px,transparent 8px 13px)}
-  .leg span{left:26px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--ink-2)}
-  .route-pad{display:none}
-}
-
-/* Schedule */
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;font-weight:600}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
-.tl{background:var(--surface);border-radius:12px;padding:14px 12px 18px}
-.tl-head{display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--surface);z-index:5;padding:6px 0 10px;border-bottom:1px solid var(--line)}
-.tl-head div{font-family:var(--f-display);font-weight:900;font-size:20px;text-transform:uppercase;line-height:1}
-.tl-head small{display:block;font-family:var(--f-body);font-size:14px;font-weight:600;color:var(--ink-2);letter-spacing:0;text-transform:none;margin-top:3px}
-.tl-body{display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;position:relative;margin-top:10px}
-.axis,.lane{position:relative}
-.tick{position:absolute;left:0;right:0;font-size:14px;font-weight:600;color:var(--ink-2);transform:translateY(-50%)}
-.tick.lv{color:var(--red-text);font-weight:700}
-.tick.go{font-family:var(--f-display);font-weight:900;font-size:16px;line-height:.95;color:var(--ink);letter-spacing:.04em}
-.gridline{position:absolute;left:0;right:0;border-top:1px solid var(--line);pointer-events:none}
-.leaveline{position:absolute;left:64px;right:0;border-top:2px dashed var(--red-text);z-index:3;pointer-events:none}
-.block{position:absolute;left:0;right:0;border-radius:8px;padding:6px 8px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:1px;z-index:2}
-.block b{font-size:14px;line-height:1.15;font-weight:700}
-.block span{font-size:14px;font-weight:600;line-height:1.2}
-.block.bar{background:var(--amber-soft);color:var(--amber-ink)}
-.block.bar .dur{font-family:var(--f-display);font-weight:900;font-size:22px;line-height:1}
-.block.run{background:var(--red);color:var(--on-red);padding:0 8px;flex-direction:row;align-items:center;justify-content:flex-start}
-.block.walk{background:var(--walk);color:#fff;padding:0 8px;flex-direction:row;align-items:center}
-.block.run span,.block.walk span{font-weight:700;white-space:nowrap}
-.block.pre{background:var(--navy);color:var(--on-navy);z-index:2}
-.block.pre span{color:var(--on-navy-2)}
-.block.fin{background:repeating-linear-gradient(135deg,var(--red-soft) 0 10px,transparent 10px 20px);border:2px solid var(--red-text);color:var(--ink)}
-.span2{grid-column:2 / 4}
-.startline{position:absolute;left:64px;right:0;border-top:3px solid var(--ink);z-index:4}
-
-/* Drinks */
-.pay{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
-@media (max-width:560px){.pay{grid-template-columns:1fr}}
-
-/* Photos */
-.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
-.photos figure{margin:0}
-@media (min-width:640px){.photos{grid-template-columns:repeat(4,1fr)}}
-
-/* Lists */
-.list{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:6px}
-.todo{margin:0;display:flex;flex-direction:column}
-.todo div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.todo div:first-child{padding-top:2px}
-.todo dt{font-weight:700}
-.todo dd{margin:0}
-@media (max-width:360px){.todo div{grid-template-columns:1fr}}
-.foot{font-size:14px;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){.bib{transform:none!important}}
 </style>
 
@@ -166,10 +85,10 @@ section{display:flex;flex-direction:column;gap:14px}
         <p class="bib-name">Your name here</p>
       </div>
       <div class="bib-strip bib-foot">
-        <span>PHS Garden</span><span>McGillin's</span><span>Con Murphy's</span><span>Bonner's</span><span>Walnut Garden</span>
+        <span>PHS Garden</span><span>McGillin’s</span><span>Con Murphy’s</span><span>Bonner’s</span><span>Walnut Garden</span>
       </div>
     </div>
-    <p class="lede">The WRTC 5 Bar 5K ran on Sunday, Oct 25: a bar crawl from Rittenhouse Square with about 1 km between bars and one drink at each. Mid-race we moved the last three stops to stay closer to Rittenhouse, so the route as raced was PHS Pop Up Garden, McGillin's, Con Murphy's and Bonner's, finishing at Walnut Garden.</p>
+    <p class="lede">The WRTC 5 Bar 5K ran on Sunday, Oct 25: a bar crawl from Rittenhouse Square with about 1 km between bars and one drink at each. Mid-race we moved the last three stops to stay closer to Rittenhouse, so the route as raced was PHS Pop Up Garden, McGillin’s, Con Murphy’s and Bonner’s, finishing at Walnut Garden.</p>
     <p class="note" style="margin-top:10px">How the app was built: <a href="https://jason-traum.github.io/projects/5k-5-bars.html">jason-traum.github.io/projects/5k-5-bars</a></p>
     <nav class="links" aria-label="Links">
       <a class="home" href="./">Back to the race app</a>
@@ -183,7 +102,7 @@ section{display:flex;flex-direction:column;gap:14px}
       <div class="qr" id="qr" role="img" aria-label="QR code for the race app"></div>
       <div class="app-txt">
         <ol class="steps">
-          <li>Scan the code or tap the link. It opens in your browser, so there's nothing to download from an app store.</li>
+          <li>Scan the code or tap the link. It opens in your browser, so there’s nothing to download from an app store.</li>
           <li>Add it to your Home Screen. On iPhone, tap Share, then Add to Home Screen. On Android, open the menu and tap Add to Home screen.</li>
           <li>On race day, join with your bib number and first name, then check in when you get to each bar.</li>
         </ol>

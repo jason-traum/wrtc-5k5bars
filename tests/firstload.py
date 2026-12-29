@@ -3,7 +3,8 @@ import datetime
 import asyncio, base64, http.server, threading, functools, json, time
 from playwright.async_api import async_playwright
 
-PROJ = "/home/claude/wrtc-5k5bars"
+import os
+PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = PROJ
 PORT = 8793
 h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=PROJ + "/dist/site")
