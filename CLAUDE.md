@@ -12,6 +12,7 @@ Race-day app for WRTC 5K 5 Bars. People use it at a bar, a few drinks in, one th
 - Every write goes through a function in supabase.sql that checks who is asking. No table write grants to anon or authenticated.
 - Ask Jason before changing anything on his accounts (GitHub, Supabase). He types passwords and sign-in codes himself.
 - No em dashes in copy.
+- This repo is public. No quotes of Jason or anyone else, no names of testers, friends or family (sample runners get made-up names), and no feedback, handoff or review notes, in any file, comment, test or commit message. Those live in his private notes.
 
 ## Before calling a change done
 `python3 build.py`, then `tests/shots.py` (PROBLEMS: none), `tests/firstload.py`, and `tests/test_db.py` if supabase.sql changed. Look at the changed screens in tests/out once.
