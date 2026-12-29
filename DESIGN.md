@@ -41,7 +41,7 @@ Contrast (WCAG 2): ink on canvas 14.8 / 15.2; ink-2 on surface 8.1 / 7.7; label 
 - Card titles: one `.h3` (Big Shoulders 900, 22px, uppercase), sheets included. Spacing on the 4px grid: 16 card padding, 12 gaps.
 - Icons: one family, 2px strokes; 18px inline, 22px in the tabs and the strip.
 - Finish card: place, pace and running time as one result line on the bib with hairline dividers, not tiles.
-- Progress strip (Jason's idea): six icons, a shoe for the start, a pint for each bar, a medal for the finish; the runs are the lines between them (red while you're on it). Outline = ahead, filled ink with the icon inverted = done, red ring = running to it now, amber fill = at this bar. Each has a spoken label. A ten-icon version (shoe per run) was tried and cut as too busy.
+- Progress strip: six icons, a shoe for the start, a pint for each bar, a medal for the finish; the runs are the lines between them (red while you're on it). Outline = ahead, filled ink with the icon inverted = done, red ring = running to it now, amber fill = at this bar. Each has a spoken label. A ten-icon version (shoe per run) was tried and cut as too busy.
 
 ## Motion
 120ms ease-out for state changes; press scale .97; sheets 220ms ease-out; no page-load reveals; reduced motion removes movement.
@@ -50,7 +50,7 @@ Contrast (WCAG 2): ink on canvas 14.8 / 15.2; ink-2 on surface 8.1 / 7.7; label 
 Neon-on-black bar-night look; blinking live dot; tracked all-caps eyebrows; emoji; a map as decoration; any celebration other than the one finish moment.
 
 ## The finish moment
-The one orchestrated animation, asked for by Jason: on the finish check-in, a navy screen, the medal pops in (560ms overshoot), one ring and one burst of 28 shoes and pints in red, medal amber and white, then "Finished / 6th of 15" and it closes itself after about 2.4 s. Tap or Escape skips. Plays again only from the medal on the finish card. Reduced motion: the medal and words, no burst, no movement. Phones that can vibrate get a short buzz.
+The one orchestrated animation: on the finish check-in, a navy screen, the medal pops in (560ms overshoot), one ring and one burst of 28 shoes and pints in red, medal amber and white, then "Finished / 6th of 15" and it closes itself after about 2.4 s. Tap or Escape skips. Plays again only from the medal on the finish card. Reduced motion: the medal and words, no burst, no movement. Phones that can vibrate get a short buzz.
 
 ## Reference screenshots
 design/references/race-390-light.png, race-390-dark.png, atbar-390-light.png, board-390-dark.png, toofar-390-dark.png, finished-390-dark.png.

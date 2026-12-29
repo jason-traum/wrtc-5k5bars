@@ -1076,7 +1076,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
         ${p.reached || p.lv[0] ? html`<${Splits} p=${p} nt=${nt} />` : html`<p class="tiny">Nothing yet. Your legs show up here as you check in.</p>`}
       </div></dialog>`;
   }
-  /* The finish moment (Jason asked for one): the medal pops, one burst of shoes and pints, about 2 seconds, then the results.
+  /* The finish moment: the medal pops, one burst of shoes and pints, about 2 seconds, then the results.
      Plays once on the finish check-in, or when the medal on the finish card is tapped. Tap skips. Reduced motion: medal only, no burst. */
   const BIG_MEDAL = html`<svg viewBox="0 0 120 150" aria-hidden="true">
     <path d="M36 0h22l14 52H50z" fill="var(--action)" /><path d="M62 0h22L70 52H48z" fill="currentColor" />
